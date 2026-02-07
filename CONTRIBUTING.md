@@ -116,7 +116,7 @@ property rights from You to the Project Owner.
 ### Clone and Build
 
 ```shell
-git clone https://github.com/nicememe/zepot.git
+git clone https://github.com/simonvar/zepot.git
 cd zepot
 ./gradlew build
 ```
