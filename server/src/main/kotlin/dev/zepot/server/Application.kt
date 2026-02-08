@@ -1,5 +1,8 @@
 package dev.zepot.server
 
+import dev.zepot.core.apkparser.DefaultApkParser
+import dev.zepot.server.plugins.configureSerialization
+import dev.zepot.server.routes.uploadRoutes
 import io.ktor.server.application.*
 import io.ktor.server.engine.*
 import io.ktor.server.netty.*
@@ -14,9 +17,12 @@ fun main() {
 }
 
 fun Application.module() {
+    configureSerialization()
+
     routing {
         get("/") {
             call.respondText("Zepot server is running")
         }
+        uploadRoutes(DefaultApkParser())
     }
 }

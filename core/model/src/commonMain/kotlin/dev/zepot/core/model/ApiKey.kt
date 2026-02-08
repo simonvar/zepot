@@ -1,7 +1,7 @@
 package dev.zepot.core.model
 
-import kotlinx.datetime.Instant
 import kotlinx.serialization.Serializable
+import kotlin.time.Instant
 
 @Serializable
 data class ApiKey(

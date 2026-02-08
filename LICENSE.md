@@ -6,7 +6,7 @@ FSL-1.1-ALv2
 
 ## Notice
 
-Copyright 2026 Simon Varivoda (also known as "Семен Варивода" or "simonvar")
+Copyright 2026 Simon Varivoda and The Zepot Team
 
 ## Terms and Conditions
 

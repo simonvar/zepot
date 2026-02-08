@@ -1,12 +1,10 @@
-/*
- * SPDX-License-Identifier: FSL-1.1-Apache-2.0
- * Copyright © 2026-present Simon Varivoda (@simonvar)
- */
+// SPDX-License-Identifier: FSL-1.1-Apache-2.0
 
 package dev.zepot.cli
 
 import com.github.ajalt.clikt.core.CliktCommand
 import com.github.ajalt.clikt.core.main
+import com.github.ajalt.clikt.core.subcommands
 
 class RootCommand : CliktCommand(name = "zepot") {
     override fun run() {
@@ -14,4 +12,6 @@ class RootCommand : CliktCommand(name = "zepot") {
     }
 }
 
-fun main(args: Array<String>) = RootCommand().main(args)
+fun main(args: Array<String>) = RootCommand()
+    .subcommands(PushCommand())
+    .main(args)

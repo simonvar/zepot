@@ -1,7 +1,4 @@
-/*
- * SPDX-License-Identifier: FSL-1.1-Apache-2.0
- * Copyright © 2026-present Simon Varivoda (@simonvar)
- */
+// SPDX-License-Identifier: FSL-1.1-Apache-2.0
 
 package dev.zepot.android
 
@@ -36,7 +33,9 @@ class ZepotActivity : ComponentActivity() {
 @Composable
 private fun App() {
     Column(
-        modifier = Modifier.fillMaxSize().safeContentPadding(),
+        modifier = Modifier
+            .fillMaxSize()
+            .safeContentPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text("Zepot Android", style = MaterialTheme.typography.headlineMedium)
