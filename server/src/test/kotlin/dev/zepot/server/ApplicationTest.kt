@@ -9,13 +9,14 @@ import kotlin.test.assertEquals
 
 class ApplicationTest {
     @Test
-    fun testRoot() = testApplication {
-        application {
-            module()
+    fun testRoot() =
+        testApplication {
+            application {
+                module()
+            }
+            client.get("/").apply {
+                assertEquals(HttpStatusCode.OK, status)
+                assertEquals("Zepot server is running", bodyAsText())
+            }
         }
-        client.get("/").apply {
-            assertEquals(HttpStatusCode.OK, status)
-            assertEquals("Zepot server is running", bodyAsText())
-        }
-    }
 }

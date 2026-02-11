@@ -14,21 +14,22 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import dev.zepot.core.ui.theme.ZepotTheme
 
-fun main() = application {
-    Window(
-        onCloseRequest = ::exitApplication,
-        title = "Zepot",
-    ) {
-        ZepotTheme {
-            DesktopApp()
+fun main() =
+    application {
+        Window(
+            onCloseRequest = ::exitApplication,
+            title = "Zepot",
+        ) {
+            ZepotTheme {
+                DesktopApp()
+            }
         }
     }
-}
 
 @Composable
-fun DesktopApp() {
+fun DesktopApp(modifier: Modifier = Modifier) {
     Column(
-        modifier = Modifier.fillMaxSize().safeContentPadding(),
+        modifier = modifier.fillMaxSize().safeContentPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text("Zepot Desktop", style = MaterialTheme.typography.headlineMedium)

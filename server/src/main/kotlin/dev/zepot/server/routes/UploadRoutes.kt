@@ -49,7 +49,12 @@ fun Route.uploadRoutes(apkParser: ApkParser) {
 
         val ext = fileName!!.substringAfterLast('.', "").lowercase()
         if (ext != "apk" && ext != "aab") {
-            call.respond(HttpStatusCode.BadRequest, mapOf("error" to "Unsupported file extension: .$ext. Only .apk and .aab are supported."))
+            call.respond(
+                HttpStatusCode.BadRequest,
+                mapOf(
+                    "error" to "Unsupported file extension: .$ext. Only .apk and .aab are supported.",
+                ),
+            )
             return@post
         }
 
@@ -61,58 +66,71 @@ fun Route.uploadRoutes(apkParser: ApkParser) {
             tempFile.writeBytes(fileBytes)
 
             // Parse metadata
-            val metadata = try {
-                apkParser.parseMetadata(tempFile.absolutePath)
-            } catch (e: Exception) {
-                call.respond(HttpStatusCode.UnprocessableEntity, mapOf("error" to "Failed to parse $ext file: ${e.message}"))
-                return@post
-            }
+            val metadata =
+                try {
+                    apkParser.parseMetadata(tempFile.absolutePath)
+                } catch (e: Exception) {
+                    call.respond(
+                        HttpStatusCode.UnprocessableEntity,
+                        mapOf(
+                            "error" to "Failed to parse $ext file: ${e.message}",
+                        ),
+                    )
+                    return@post
+                }
 
             // Move to final storage location
-            val targetFile = StorageConfig.buildFilePath(
-                packageName = metadata.packageName,
-                branch = branch,
-                versionCode = metadata.versionCode,
-                versionName = metadata.versionName,
-                fileName = fileName!!,
-            )
+            val targetFile =
+                StorageConfig.buildFilePath(
+                    packageName = metadata.packageName,
+                    branch = branch,
+                    versionCode = metadata.versionCode,
+                    versionName = metadata.versionName,
+                    fileName = fileName!!,
+                )
             targetFile.parentFile.mkdirs()
             tempFile.copyTo(targetFile, overwrite = true)
             tempFile.delete()
 
-            val now = kotlin.time.Clock.System.now()
+            val now =
+                kotlin.time.Clock.System
+                    .now()
             val appId = UUID.randomUUID().toString()
             val branchId = UUID.randomUUID().toString()
             val buildId = UUID.randomUUID().toString()
 
-            val response = UploadResponse(
-                app = App(
-                    id = appId,
-                    name = metadata.packageName.substringAfterLast('.'),
-                    packageName = metadata.packageName,
-                    createdAt = now,
-                ),
-                build = Build(
-                    id = buildId,
-                    appId = appId,
-                    branchId = branchId,
-                    versionName = metadata.versionName,
-                    versionCode = metadata.versionCode,
-                    status = BuildStatus.READY,
-                    fileName = fileName!!,
-                    filePath = targetFile.relativeTo(StorageConfig.storageRoot).path,
-                    fileSizeBytes = targetFile.length(),
-                    minSdk = metadata.minSdk,
-                    targetSdk = metadata.targetSdk,
-                    createdAt = now,
-                ),
-                branch = Branch(
-                    id = branchId,
-                    appId = appId,
-                    name = branch,
-                    createdAt = now,
-                ),
-            )
+            val response =
+                UploadResponse(
+                    app =
+                        App(
+                            id = appId,
+                            name = metadata.packageName.substringAfterLast('.'),
+                            packageName = metadata.packageName,
+                            createdAt = now,
+                        ),
+                    build =
+                        Build(
+                            id = buildId,
+                            appId = appId,
+                            branchId = branchId,
+                            versionName = metadata.versionName,
+                            versionCode = metadata.versionCode,
+                            status = BuildStatus.READY,
+                            fileName = fileName!!,
+                            filePath = targetFile.relativeTo(StorageConfig.storageRoot).path,
+                            fileSizeBytes = targetFile.length(),
+                            minSdk = metadata.minSdk,
+                            targetSdk = metadata.targetSdk,
+                            createdAt = now,
+                        ),
+                    branch =
+                        Branch(
+                            id = branchId,
+                            appId = appId,
+                            name = branch,
+                            createdAt = now,
+                        ),
+                )
 
             call.respond(HttpStatusCode.Created, response)
         } catch (e: Exception) {

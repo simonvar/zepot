@@ -33,9 +33,10 @@ class ZepotActivity : ComponentActivity() {
 @Composable
 private fun App() {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .safeContentPadding(),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .safeContentPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text("Zepot Android", style = MaterialTheme.typography.headlineMedium)

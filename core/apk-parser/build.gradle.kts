@@ -4,6 +4,6 @@ plugins {
 
 dependencies {
     api(projects.core.model)
-    implementation(libs.apk.parser)
+    implementation(libs.binary.resources)
     implementation(libs.bundletool)
 }

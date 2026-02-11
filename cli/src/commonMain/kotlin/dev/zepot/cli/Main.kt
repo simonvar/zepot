@@ -12,6 +12,7 @@ class RootCommand : CliktCommand(name = "zepot") {
     }
 }
 
-fun main(args: Array<String>) = RootCommand()
-    .subcommands(PushCommand())
-    .main(args)
+fun main(args: Array<String>) =
+    RootCommand()
+        .subcommands(PushCommand())
+        .main(args)

@@ -154,10 +154,22 @@ cd zepot
 
 ## Code Style
 
+This project uses [ktlint](https://pinterest.github.io/ktlint/) with [Compose rules](https://mrmans0n.github.io/compose-rules/) for automated code style enforcement.
+
 - Follow the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html).
-- Use the `.editorconfig` / IDE code style settings included in the repository when available.
 - Keep public API surface minimal — prefer `internal` visibility unless the symbol must be exposed.
 - Write self-documenting code; avoid redundant comments.
+
+```shell
+# Check code style
+./gradlew ktlintCheck
+
+# Auto-format code
+./gradlew ktlintFormat
+
+# Install pre-commit hook (one-time setup)
+./gradlew addKtlintCheckGitPreCommitHook
+```
 
 ## Pull Request Process
 

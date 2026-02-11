@@ -27,21 +27,25 @@ class PushCommand : CliktCommand(name = "push") {
         }
 
         echo("Reading $fileName...")
-        val fileBytes = try {
-            readFileBytes(file)
-        } catch (e: Exception) {
-            echo("Error: Cannot read file '$file': ${e.message}", err = true)
-            return
-        }
-
-        val httpClient = HttpClient {
-            install(ContentNegotiation) {
-                json(Json {
-                    ignoreUnknownKeys = true
-                    isLenient = true
-                })
+        val fileBytes =
+            try {
+                readFileBytes(file)
+            } catch (e: Exception) {
+                echo("Error: Cannot read file '$file': ${e.message}", err = true)
+                return
             }
-        }
+
+        val httpClient =
+            HttpClient {
+                install(ContentNegotiation) {
+                    json(
+                        Json {
+                            ignoreUnknownKeys = true
+                            isLenient = true
+                        },
+                    )
+                }
+            }
 
         val api = ZepotApiClient(httpClient, server)
 

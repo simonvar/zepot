@@ -26,6 +26,4 @@ actual fun readFileBytes(path: String): ByteArray {
     }
 }
 
-actual fun extractFileName(path: String): String {
-    return path.substringAfterLast('/').substringAfterLast('\\')
-}
+actual fun extractFileName(path: String): String = path.substringAfterLast('/').substringAfterLast('\\')

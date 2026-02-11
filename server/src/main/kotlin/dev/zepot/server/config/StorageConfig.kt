@@ -3,7 +3,6 @@ package dev.zepot.server.config
 import java.io.File
 
 object StorageConfig {
-
     val storageRoot: File
         get() {
             val path = System.getenv("ZEPOT_STORAGE_PATH") ?: "./data/storage"

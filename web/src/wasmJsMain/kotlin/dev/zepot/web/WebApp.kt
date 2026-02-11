@@ -10,9 +10,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 @Composable
-fun WebApp() {
+fun WebApp(modifier: Modifier = Modifier) {
     Column(
-        modifier = Modifier.fillMaxSize().safeContentPadding(),
+        modifier = modifier.fillMaxSize().safeContentPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text("Zepot Admin", style = MaterialTheme.typography.headlineMedium)
