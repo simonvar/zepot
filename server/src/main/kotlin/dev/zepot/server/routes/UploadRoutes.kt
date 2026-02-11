@@ -13,6 +13,7 @@ import io.ktor.utils.io.*
 import java.io.File
 import java.util.*
 
+@Suppress("TooGenericExceptionCaught")
 fun Route.uploadRoutes(apkParser: ApkParser) {
     post("/api/v1/builds/upload") {
         var fileName: String? = null

@@ -18,15 +18,14 @@ class DefaultApkParser : ApkParser {
 
     private fun parseApk(filePath: String): ApkMetadata {
         ZipFile(filePath).use { zipFile ->
-            val entry =
-                zipFile.getEntry("AndroidManifest.xml")
-                    ?: throw IllegalStateException("AndroidManifest.xml not found in APK")
+            val entry = checkNotNull(zipFile.getEntry("AndroidManifest.xml")) { "AndroidManifest.xml not found in APK" }
             val bytes = zipFile.getInputStream(entry).use { it.readAllBytes() }
 
             val binaryFile = BinaryResourceFile(bytes)
             val xmlChunk =
-                binaryFile.chunks.filterIsInstance<XmlChunk>().firstOrNull()
-                    ?: throw IllegalStateException("No XML chunk found in AndroidManifest.xml")
+                checkNotNull(binaryFile.chunks.filterIsInstance<XmlChunk>().firstOrNull()) {
+                    "No XML chunk found in AndroidManifest.xml"
+                }
 
             var packageName = ""
             var versionName = ""

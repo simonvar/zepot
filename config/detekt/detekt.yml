@@ -1,0 +1,66 @@
+# Detekt configuration for Zepot
+# https://detekt.dev/docs/introduction/configurations
+
+style:
+  active: true
+  ForbiddenComment:
+    active: false
+  MaxLineLength:
+    active: false # ktlint handles line length
+  WildcardImport:
+    active: false # ktlint handles import ordering and style
+  UseCheckOrError:
+    active: true
+  UnusedPrivateMember:
+    ignoreAnnotated:
+      - 'Preview'
+  MagicNumber:
+    active: true
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotation: true
+    ignoreEnums: true
+
+complexity:
+  active: true
+  CyclomaticComplexMethod:
+    threshold: 20
+  LongMethod:
+    threshold: 120
+  LongParameterList:
+    functionThreshold: 8
+    constructorThreshold: 10
+    ignoreDefaultParameters: true
+  NestedBlockDepth:
+    threshold: 8
+  TooManyFunctions:
+    thresholdInFiles: 15
+    thresholdInClasses: 15
+    thresholdInInterfaces: 15
+    thresholdInObjects: 15
+    thresholdInEnums: 15
+    ignoreAnnotatedFunctions:
+      - 'Preview'
+
+naming:
+  active: true
+  FunctionNaming:
+    ignoreAnnotated:
+      - 'Composable'
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+
+exceptions:
+  active: true
+  TooGenericExceptionCaught:
+    active: true
+    allowedExceptionNameRegex: '_|(ignore|expected).*'
+
+potential-bugs:
+  active: true
+
+performance:
+  active: true
+
+coroutines:
+  active: true
